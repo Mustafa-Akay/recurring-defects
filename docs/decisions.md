@@ -36,4 +36,9 @@ Her satır: tarih · karar · neden.
 - 2026-11-30 · Kısaltma sözlüğü CSV'de (89 kısaltma), iki anlamlı olanlar (`LT`: left/light) yok · Yanlış açılım, açılmamış kısaltmadan kötü. Aynı kısaltma iki kez tanımlanırsa yükleme hata verir.
 - 2026-11-30 · Temizleme işi her seferinde tüm kayıtları yeniden yazar; COPY ile geçici tabloya, tek UPDATE ile ana tabloya · Kural değişince eski sonuç kalmasın. Tek transaction: yarıda durdurulursa tablo değişmez (ilk denemede durdurulunca doğrulandı: 0 kayıt yazılmıştı).
 - 2026-11-30 · CI'a Python işi eklendi (setup-python@v7, Python 3.14, `pip install -e . --group dev`) · Temizleme testleri veritabanı istemiyor; servis yok, iş hızlı.
+- 2026-11-30 · Model kodu → aile eşlemesi `analysis/data/model_families.csv` (86 kod, kayıtların %85'i) · Veri raporundaki karar. CL6002C11 (CRJ550) → CRJ700, CL6002D15 (CRJ705) → CRJ900; neo'lar ayrı aile (A320NEO).
+- 2026-11-30 · Etiket çiftleri en büyük 5 aileden, aynı aile + JASC içinde; yarısı aynı `part_name`'li · Rastgele çiftlerin neredeyse hepsi "farklı" çıkardı; "hep hayır" diyen model bile başarılı görünürdü. Seed 42 ile 600 çift: B737NG 332, A320FAM 161, CRJ900 39, CRJ700 37, B767 31.
+- 2026-11-30 · `part_name` NONE/UNKNOWN değerleri bilinmiyor sayılır · 25.898 + 23.798 kayıt; "aynı parça" sayılsaydı denge bozulurdu.
+- 2026-11-30 · Etiketlerken tescil ve tarih gösterilmez, ham metin gösterilir · Soru "aynı arıza türü mü"; aynı uçak bilgisi kararı etkilemesin. Ham metin: etiket gerçeği yansıtsın, bizim temizleme kurallarımızı değil.
+- 2026-11-30 · Plandaki arayüzden sapma: `sample_pairs` çıktısında `aircraft_model` yerine `family` ve `same_part` · Veri raporunda model kodunun tip olmadığı görüldü; çiftler aile içinden.
 - 2026-11-26 · `.gitattributes` ile test CSV'si `-text` · Git'in satır sonu dönüşümü alan içindeki CRLF'yi değiştirip testi anlamsızlaştırmasın.

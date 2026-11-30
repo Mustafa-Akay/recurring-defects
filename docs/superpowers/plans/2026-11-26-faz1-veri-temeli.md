@@ -202,7 +202,7 @@ def test_collapses_whitespace_and_newlines():
 - Produces: `sample_pairs(df: pd.DataFrame, n: int, seed: int) -> pd.DataFrame` (sütunlar `left_id, right_id, aircraft_model, jasc_code`)
 - Produces: komut `python -m reliability.jobs.label_pairs --n 300` → çiftleri terminalde gösterir, `y/n/s(kip)` alır, `labels.csv`'ye ekler, kaldığı yerden devam eder
 
-- [ ] **Adım 1: Başarısız testler**
+- [x] **Adım 1: Başarısız testler**
 
 ```python
 def test_pairs_share_model_and_jasc(df):
@@ -220,9 +220,9 @@ def test_draws_from_top_five_models(df):
     assert sample_pairs(df, 50, 1).aircraft_model.nunique() <= 5
 ```
 
-- [ ] **Adım 2:** Çalıştır, FAIL gör.
-- [ ] **Adım 3:** `sample_pairs` uygula. En çok kaydı olan 5 model ailesinden, aynı model + aynı JASC içinde rastgele çiftler. Yarısı aynı `part_name`'e sahip (büyük olasılıkla benzer), yarısı farklı (büyük olasılıkla farklı) olsun ki set dengeli olsun.
-- [ ] **Adım 4:** Testler geçer.
+- [x] **Adım 2:** Çalıştır, FAIL gör.
+- [x] **Adım 3:** `sample_pairs` uygula. En çok kaydı olan 5 model ailesinden, aynı model + aynı JASC içinde rastgele çiftler. Yarısı aynı `part_name`'e sahip (büyük olasılıkla benzer), yarısı farklı (büyük olasılıkla farklı) olsun ki set dengeli olsun.
+- [x] **Adım 4:** Testler geçer.
 - [ ] **Adım 5:** Etiketle: 300 çift (~3 saat, birkaç oturuma bölünebilir). Kararsız kaldığın örnekleri `docs/notes/etiketleme.md`'ye yaz. Bunlar "tekrar" tanımının sınırlarıdır.
 - [ ] **Adım 6:** Commit: `feat: etiketleme aracı ve 300 etiketli çift`.
 
@@ -232,5 +232,5 @@ def test_draws_from_top_five_models(df):
 - Create: `.github/workflows/ci.yml`
 
 - [x] **Adım 1 [CLAUDE]:** CI: PostgreSQL servisiyle `dotnet test` ve `pytest`. `permissions: contents: read` (AeroBag bulgusu #7). *(26.11: .NET kısmı Görev 3'ten sonra öne alındı; `pytest` işi 30.11'de Görev 5'le eklendi.)*
-- [ ] **Adım 2:** Push, CI'ın yeşil olduğunu gör.
+- [x] **Adım 2:** Push, CI'ın yeşil olduğunu gör.
 - [ ] **Adım 3 [KULLANICI]:** "Kendi cümlelerinle anlat" oturumu: Neden olay tablosu? Neden içe alma tekrar çalıştırılabilir? Neden referans kalıplarını siliyoruz? Neden aynı JASC içinde çift seçiyoruz? Veri raporunda ne çıktı? Claude eksikleri tamamlar, cevaplar `docs/notes/anlatim-faz1.md`'ye girer.
