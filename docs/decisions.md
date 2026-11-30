@@ -24,4 +24,10 @@ Her satır: tarih · karar · neden.
 - 2026-11-26 · `permissions: contents: read` · Workflow depoya yazamasın; ele geçirilen bir adım zarar veremesin (AeroBag bulgusu #7).
 - 2026-11-30 · Python 3.14 (planda 3.12; bilgisayarda 3.14 ve 3.15 var) · 3.15 çok yeni; pandas gibi derlenmiş kütüphanelerin hazır paketleri gecikebilir. 3.14 kurulu ve güvenli.
 - 2026-11-30 · Bağımlılıklar `analysis/pyproject.toml`'da; notebook ve test araçları ayrı gruplarda (`[dependency-groups]`) · Ana kod yalnızca pandas ve psycopg'ye bağlı kalsın; Jupyter gibi ağır araçlar sadece geliştirirken kurulsun.
+- 2026-11-30 · Uçak seviyesinde tekrar: aynı tescil + JASC + tarih tek olay; tekrar = sonraki 1-30 gün içinde yeni olay · Ham kayıtla 30 gün kuralının ürettiği 173.867 çiftin %66'sı aynı gün (tek muayenenin bulguları). Birleştirince 59.691. 30 gün bir parametre; Görev 6'daki etiketli setle ayarlanacak.
+- 2026-11-30 · Filo seviyesinde uyarı, grubun kendi geçmişine göre (AC 120-17B) · Operatörler arasında raporlama farkı çok büyük (Southwest NG uçak başına 77 kayıt, MAX 6,7); filolar birbiriyle kıyaslanmaz.
+- 2026-11-30 · Model kodu → tip ailesi eşlemesi koda değil CSV tablosuna; `737*`/`737` ve `CL600*` belirsiz sayılır, filo karşılaştırmasından çıkarılır · Model kodu tip değil (Boeing'de müşteri kodu, Airbus'ta motor). Yeni kod çıkınca kod değil tablo değişir.
+- 2026-11-30 · Uçak toplam saati 150.000 üstü = bilinmiyor (kayıt silinmez) · 125-150 bin arası 1.831 kayıt, 150-175 bin arası 8; dağılım orada kopuyor. 208 kayıt, en büyüğü 9.989.946.
+- 2026-11-30 · Tescilsiz kayıtlar (1.842, %0,5) uçak seviyesindeki analizden çıkarılır · Uçak bilinmeden eşlemek sahte tekrar üretir.
+- 2026-11-30 · `how_discovered` şimdilik kullanılmıyor · FAA belgelerinde kod anlamları yok; tahminle karar verilmez. Yine de umut verici: `C` kodunda ATA 53 payı %0, `E`'de %77.
 - 2026-11-26 · `.gitattributes` ile test CSV'si `-text` · Git'in satır sonu dönüşümü alan içindeki CRLF'yi değiştirip testi anlamsızlaştırmasın.

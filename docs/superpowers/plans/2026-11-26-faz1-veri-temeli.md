@@ -148,11 +148,11 @@ Tablo sütunları (Spec 2000 Logbook kaydından esinlenir):
 **Interfaces:**
 - Consumes: `defect_event` (psycopg 3 ile)
 
-- [ ] **Adım 1:** Uçak tipine göre kayıt sayısı. En çok kayıt üreten 10 `aircraft_model`. Model adlarının aileye nasıl toplanacağını not et (ör. `7378F2`, `737-8H4` → B737NG).
-- [ ] **Adım 2:** En sık 15 `jasc_code` ve Görev 0'daki notlarla anlamları.
-- [ ] **Adım 3:** Aynı `registration` + aynı `jasc_code` için 30 gün içinde birden fazla kayıt olan durumların sayısı. Bu, "aynı uçakta tekrar"ın veride ne kadar var olduğunu gösterir.
-- [ ] **Adım 4:** Rastgele 50 `discrepancy_raw` oku, gördüğün kısaltmaları listele (Görev 5'in girdisi).
-- [ ] **Adım 5:** Bulguları `docs/notes/veri-raporu.md`'ye yaz. **Karar noktası:** tasarımdaki "tekrar" tanımı ve tip ailesi eşlemesi burada kesinleşir. Commit: `docs: veri keşif raporu`.
+- [x] **Adım 1:** Uçak tipine göre kayıt sayısı. En çok kayıt üreten 10 `aircraft_model`. Model adlarının aileye nasıl toplanacağını not et (ör. `7378F2`, `737-8H4` → B737NG).
+- [x] **Adım 2:** En sık 15 `jasc_code` ve Görev 0'daki notlarla anlamları.
+- [x] **Adım 3:** Aynı `registration` + aynı `jasc_code` için 30 gün içinde birden fazla kayıt olan durumların sayısı. Bu, "aynı uçakta tekrar"ın veride ne kadar var olduğunu gösterir.
+- [x] **Adım 4:** Rastgele 50 `discrepancy_raw` oku, gördüğün kısaltmaları listele (Görev 5'in girdisi).
+- [x] **Adım 5:** Bulguları `docs/notes/veri-raporu.md`'ye yaz. **Karar noktası:** tasarımdaki "tekrar" tanımı ve tip ailesi eşlemesi burada kesinleşir. Commit: `docs: veri keşif raporu`.
 
 ### Görev 5: Metin temizleme ve kısaltma sözlüğü [KULLANICI]
 
