@@ -22,4 +22,6 @@ Her satır: tarih · karar · neden.
 - 2026-11-26 · CI (GitHub Actions) planda Görev 7'deydi, Görev 3'ten sonra öne alındı · .NET testleri hazır; bundan sonraki her commit otomatik test edilsin. Python testleri (pytest) Görev 5'te aynı workflow'a eklenecek.
 - 2026-11-26 · CI'da PostgreSQL servis olarak, yereldekiyle aynı imaj (`pgvector/pgvector:pg17`) · Testler gerçek veritabanına karşı çalışıyor; sahte (mock) veritabanı `on conflict` ve üretilmiş sütun gibi davranışları test edemez.
 - 2026-11-26 · `permissions: contents: read` · Workflow depoya yazamasın; ele geçirilen bir adım zarar veremesin (AeroBag bulgusu #7).
+- 2026-11-30 · Python 3.14 (planda 3.12; bilgisayarda 3.14 ve 3.15 var) · 3.15 çok yeni; pandas gibi derlenmiş kütüphanelerin hazır paketleri gecikebilir. 3.14 kurulu ve güvenli.
+- 2026-11-30 · Bağımlılıklar `analysis/pyproject.toml`'da; notebook ve test araçları ayrı gruplarda (`[dependency-groups]`) · Ana kod yalnızca pandas ve psycopg'ye bağlı kalsın; Jupyter gibi ağır araçlar sadece geliştirirken kurulsun.
 - 2026-11-26 · `.gitattributes` ile test CSV'si `-text` · Git'in satır sonu dönüşümü alan içindeki CRLF'yi değiştirip testi anlamsızlaştırmasın.

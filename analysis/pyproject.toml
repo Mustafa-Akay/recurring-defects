@@ -1,0 +1,20 @@
+# Python tarafı: veri keşfi (notebook), metin temizleme, etiketleme, ölçüm.
+# .NET'teki .csproj'un karşılığı: proje adı, Python sürümü ve bağımlılıklar.
+[project]
+name = "reliability"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "pandas>=2.2",           # tablo verisi (DataFrame): groupby, filtre, birleştirme
+    "psycopg[binary]>=3.2",  # PostgreSQL bağlantısı (Npgsql'in Python karşılığı)
+]
+
+# Yalnızca geliştirirken gereken araçlar. Kurulum: pip install --group notebook --group dev
+[dependency-groups]
+notebook = [
+    "jupyterlab>=4",         # tarayıcıda çalışan notebook ortamı
+    "matplotlib>=3.9",       # grafik
+]
+dev = [
+    "pytest>=8",             # testler (Görev 5'ten itibaren)
+]
