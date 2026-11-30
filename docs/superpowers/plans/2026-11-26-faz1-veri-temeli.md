@@ -166,7 +166,7 @@ Tablo sütunları (Spec 2000 Logbook kaydından esinlenir):
 - Produces: `clean_text(raw: str, abbreviations: dict[str, str]) -> str`
 - Produces: komut `python -m reliability.jobs.clean_discrepancies` → `discrepancy_clean` sütununu doldurur
 
-- [ ] **Adım 1: Başarısız testler**
+- [x] **Adım 1: Başarısız testler**
 
 ```python
 ABBR = {"INOP": "inoperative", "L/H": "left hand", "R/H": "right hand", "ACFT": "aircraft"}
@@ -184,11 +184,11 @@ def test_collapses_whitespace_and_newlines():
     assert clean_text("DOOR\n  DAMPER   LOW", ABBR) == "door damper low"
 ```
 
-- [ ] **Adım 2:** Çalıştır: `pytest analysis/tests/test_normalize.py -v`. Beklenen: FAIL.
-- [ ] **Adım 3:** `clean_text` uygula. Sıra: büyük harf → referans kalıplarını sil (`PER AMM ..`, `FIM TASK ..`, `IAW ..`) → kısaltmaları tam kelime olarak aç → küçük harf → boşlukları sadeleştir. Kalıpları neden sildiğimizi `docs/decisions.md`'ye yaz.
-- [ ] **Adım 4:** Testler geçer.
-- [ ] **Adım 5:** `abbreviations.csv`'yi Görev 4 Adım 4'teki listeyle doldur (en az 40 kısaltma).
-- [ ] **Adım 6:** İşi çalıştır, 20 rastgele kaydın önce/sonra halini oku. Commit: `feat: metin temizleme ve kısaltma sözlüğü`.
+- [x] **Adım 2:** Çalıştır: `pytest analysis/tests/test_normalize.py -v`. Beklenen: FAIL.
+- [x] **Adım 3:** `clean_text` uygula. Sıra: büyük harf → referans kalıplarını sil (`PER AMM ..`, `FIM TASK ..`, `IAW ..`) → kısaltmaları tam kelime olarak aç → küçük harf → boşlukları sadeleştir. Kalıpları neden sildiğimizi `docs/decisions.md`'ye yaz.
+- [x] **Adım 4:** Testler geçer.
+- [x] **Adım 5:** `abbreviations.csv`'yi Görev 4 Adım 4'teki listeyle doldur (en az 40 kısaltma).
+- [x] **Adım 6:** İşi çalıştır, 20 rastgele kaydın önce/sonra halini oku. Commit: `feat: metin temizleme ve kısaltma sözlüğü`.
 
 ### Görev 6: Etiketleme seti [KULLANICI]
 
@@ -231,6 +231,6 @@ def test_draws_from_top_five_models(df):
 **Files:**
 - Create: `.github/workflows/ci.yml`
 
-- [x] **Adım 1 [CLAUDE]:** CI: PostgreSQL servisiyle `dotnet test` ve `pytest`. `permissions: contents: read` (AeroBag bulgusu #7). *(26.11: .NET kısmı Görev 3'ten sonra öne alındı; `pytest` işi Görev 5'te eklenecek.)*
+- [x] **Adım 1 [CLAUDE]:** CI: PostgreSQL servisiyle `dotnet test` ve `pytest`. `permissions: contents: read` (AeroBag bulgusu #7). *(26.11: .NET kısmı Görev 3'ten sonra öne alındı; `pytest` işi 30.11'de Görev 5'le eklendi.)*
 - [ ] **Adım 2:** Push, CI'ın yeşil olduğunu gör.
 - [ ] **Adım 3 [KULLANICI]:** "Kendi cümlelerinle anlat" oturumu: Neden olay tablosu? Neden içe alma tekrar çalıştırılabilir? Neden referans kalıplarını siliyoruz? Neden aynı JASC içinde çift seçiyoruz? Veri raporunda ne çıktı? Claude eksikleri tamamlar, cevaplar `docs/notes/anlatim-faz1.md`'ye girer.

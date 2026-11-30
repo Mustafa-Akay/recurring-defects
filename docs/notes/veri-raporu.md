@@ -107,3 +107,4 @@ Model kodu SDR'de serbest bir koddur. Kurallar:
 
 1. **`how_discovered` kodlarının anlamı bilinmiyor.** Değerler: V (157.621), O (95.531), 9 (95.153), C (23.190), E (3.307)... FAA'nın yayımlanan belgelerinde (SDRS Field Instructions, Batch File Layout) kod tablosu yok, "açılır listeye bakın" deniyor. İlginç ipucu: `C` kodlu kayıtların **%0'ı** ATA 53, `E` kodlularınki %77. Yani bu alan muayene bulgusu ile işletme arızasını ayırabilir. **Anlamı doğrulanmadan kullanılmayacak** (tahminle karar yok).
 2. **1-7 gün çiftlerinin ne kadarı gerçek tekrar?** Görev 6'daki etiketleme ölçecek.
+3. **Aynı olay iki kez raporlanabiliyor (Görev 5'te görüldü).** 43 kayıt metninde "previously submitted/reported" geçiyor; örnek: "THIS EVENT WAS PREVIOUSLY SUBMITTED ON AALA202110286979". OperatorControlNumber farklı olduğu için tekillik kuralı bunları yakalamaz ve sahte tekrar üretebilirler. Sayı küçük ama Faz 2'de aynı tescil + çok benzer metin çiftleri kontrol edilecek.

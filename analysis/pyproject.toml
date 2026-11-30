@@ -18,3 +18,14 @@ notebook = [
 dev = [
     "pytest>=8",             # testler (Görev 5'ten itibaren)
 ]
+
+# Paketi kurulabilir yapar: `pip install -e .` ile `import reliability` her yerden çalışır
+# (.NET'te bir projeye ProjectReference vermek gibi). -e = editable: kod değişince yeniden kurmak gerekmez.
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+# pytest 9'un yerel TOML ayarı. testpaths: testleri nerede arayacağı.
+[tool.pytest]
+testpaths = ["tests"]
+addopts = ["-ra"]
